@@ -564,11 +564,11 @@ async function cloneAndRenewContract(originalContractId: string, userId: string)
 
 Para profundizar en el diseño visual, las heurísticas y las pruebas periciales de Pactio, consulte los documentos complementarios:
 
-* 📄 [**01. Caso de Estudio Ejecutivo (Nivel 1 - The Portfolio Showcase)**](docs/01_caso_de_estudio_ejecutivo_pactio.md)
-* 🎨 [**03. Especificación de Diseño UX/UI & CX Bilateral (Nivel 3)**](docs/pactio_ux_ui_cx_design_specification.md)
-* ⚙️ [**04. Dictamen de Viabilidad Técnica y Auditoría de Arquitectura (Nivel 3)**](docs/FEASIBILITY_AUDIT.md)
-* 🔬 [**05. Deep Dive: Plan Integral de Testing, QA y Usability Research (Nivel 3)**](docs/deep_dive_research_y_testing.md)
-* ⚖️ [**06. Repositorio de Auditorías Previas y Dictamen Regulatorio LATAM**](docs/audits/)
+* 📄 [**01. Caso de Estudio Ejecutivo (Nivel 1 - The Portfolio Showcase)**](01_caso_de_estudio_ejecutivo_pactio.md)
+* 🎨 [**03. Especificación de Diseño UX/UI & CX Bilateral (Nivel 3)**](pactio_ux_ui_cx_design_specification.md)
+* ⚙️ [**04. Dictamen de Viabilidad Técnica y Auditoría de Arquitectura (Nivel 3)**](FEASIBILITY_AUDIT.md)
+* 🔬 [**05. Deep Dive: Plan Integral de Testing, QA y Usability Research (Nivel 3)**](deep_dive_research_y_testing.md)
+* ⚖️ [**06. Repositorio de Auditorías Previas y Dictamen Regulatorio LATAM**](audits/)
 
 ---
 *Fin del Dossier Maestro PRD Canónico v2.0 de Pactio.*
