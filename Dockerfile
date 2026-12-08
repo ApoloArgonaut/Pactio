@@ -28,6 +28,16 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # Copy custom Nginx configuration for SPA routing & gzip
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
+# Run as the unprivileged user that the base image already provides.
+# nginx:alpine ships an `nginx` user; binding to :80 needs CAP_NET_BIND_SERVICE,
+# so the container keeps that one capability and drops the rest.
+RUN chown -R nginx:nginx /usr/share/nginx/html \
+    && chown -R nginx:nginx /var/cache/nginx \
+    && chown -R nginx:nginx /var/log/nginx \
+    && sed -i 's|^pid .*|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf
+
+USER nginx
+
 # Expose HTTP port
 EXPOSE 80
 

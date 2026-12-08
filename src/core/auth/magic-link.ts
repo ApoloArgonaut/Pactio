@@ -150,8 +150,26 @@ export class MagicLinkService {
   private rateLimiter: RateLimiter;
   private activeOtps = new Map<string, { hash: string; expiresAt: number; attempts: number }>();
 
-  constructor(secretKey: string = process.env.MAGIC_LINK_SECRET || 'pactio-dev-secret-key-32bytes-long-min') {
-    this.secretKey = secretKey;
+  constructor(secretKey?: string) {
+    // Sin fallback: una clave por defecto publicada en el repositorio permite
+    // forjar tokens válidos a cualquiera que lea el código. Si no hay secreto
+    // configurado, se genera uno efímero por proceso (no persiste, no es
+    // forjable desde fuera) y se avisa. En producción debe venir del entorno.
+    const fromEnv = secretKey ?? process.env.MAGIC_LINK_SECRET ?? '';
+    if (fromEnv.length >= 32) {
+      this.secretKey = fromEnv;
+    } else {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      this.secretKey = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      if (typeof console !== 'undefined') {
+        console.warn(
+          '[MagicLinkService] MAGIC_LINK_SECRET no configurada (o menor a 32 caracteres). ' +
+          'Se generó un secreto efímero para este proceso: los enlaces emitidos antes de un ' +
+          'reinicio dejarán de validar. Configura MAGIC_LINK_SECRET en el entorno.'
+        );
+      }
+    }
     this.rateLimiter = new RateLimiter();
   }
 

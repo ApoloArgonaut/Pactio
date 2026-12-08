@@ -8,6 +8,15 @@ Caso de estudio completo de producto: investigación, arquitectura de informaci�
 prototipo funcional en React y TypeScript, y pruebas de usabilidad con 8
 participantes.
 
+**English summary** — Pactio turns informal freelance agreements in Latin America
+into plain-language contracts clients can actually read and sign online. A
+four-step flow: a parametric questionnaire, a dual-pane compiler that produces a
+human version and a legal version from the same model, a negotiation link the
+client can use without a phone call, and in-browser e.firma signing where the
+private key never leaves the device. Usability study with 8 participants: SUS
+87.8 (96th percentile), 95.8% task success, 3 min 42 s to create an agreement.
+159 automated tests passing. Portfolio prototype, not an operating legal service.
+
 ## El problema
 
 Un freelancer cierra un trabajo por mensaje. Acuerda un precio, un plazo y unas
@@ -78,13 +87,16 @@ O con Docker, sin instalar Node:
 docker compose up -d
 ```
 
+El servidor de desarrollo escucha solo en loopback. Para verlo desde otra máquina,
+usa un túnel SSH en lugar de exponer el puerto.
+
 ## Design system en Figma
 
 El sistema de diseño vive en Figma, reconstruido desde el código que ya está en
 producción y no al revés. Sirve para editar visualmente lo que ya existe, sin que
 el archivo y el producto se separen.
 
-116 variables en cuatro colecciones: tres paletas completas (Midnight Slate, Warm
+118 variables en cuatro colecciones: tres paletas completas (Midnight Slate, Warm
 Paper, High Contrast) con 29 tokens cada una, y una escala con 31 valores de
 tamaño, espaciado, radio y peso. Sobre eso, 12 componentes nativos —cuatro
 botones, cinco badges de estado del contrato, tres estados de campo— y cinco
@@ -99,11 +111,14 @@ formato Tokens Studio, importables a Figma o a código.
 
 ## Documentación
 
-El repositorio incluye catorce documentos: caso de estudio ejecutivo, PRD con
-personas y máquina de estados, reporte de ciberseguridad con modelo STRIDE y OWASP
-ASVS, especificación de ingeniería, especificación UX/UI, wireframes, auditoría de
-factibilidad regulatoria y auditorías especializadas. Están en `docs/`, en Markdown
-y también en `.docx` y `.pdf`.
+Catorce documentos en `docs/`, en Markdown y también en `.docx` y `.pdf`: caso de
+estudio ejecutivo, PRD con personas y máquina de estados, reporte de
+ciberseguridad con modelo STRIDE y OWASP ASVS, especificación de ingeniería,
+especificación UX/UI, wireframes, auditoría de factibilidad regulatoria y
+auditorías especializadas.
+
+La auditoría de seguridad del repositorio, con los siete hallazgos encontrados y
+su estado, está en `docs/AUDITORIA-SEGURIDAD-2026-12.md`.
 
 ## Limitaciones
 
@@ -118,6 +133,10 @@ El proyecto está diseñado siguiendo NOM-151-SCFI-2016 y la Ley Federal de Dere
 de Autor, pero es un prototipo de portafolio. No es un servicio legal en operación
 y no sustituye la revisión de un abogado.
 
+Las rutas de `src/app/api/` son andamiaje de una versión con backend que no existe
+todavía: no se ejecutan ni entran al bundle. Se conservan como referencia de la
+API prevista.
+
 ## Autoría
 
 Diseño de producto, UX/UI y CX: Ezra Gonzalez.
@@ -125,18 +144,3 @@ Diseño de producto, UX/UI y CX: Ezra Gonzalez.
 
 Código bajo licencia MIT. Los documentos y el caso de estudio son de uso libre con
 atribución.
-
----
-
-### English summary
-
-Pactio turns informal freelance agreements in Latin America into plain-language
-contracts clients can actually read and sign online. Four-step flow: a parametric
-questionnaire, a dual-pane compiler that produces a human version and a legal
-version from the same model, a negotiation link the client can use without a phone
-call, and in-browser e.firma signing where the private key never leaves the device.
-
-Usability study with 8 participants: SUS 87.8 (96th percentile), 95.8% task success
-(23/24), 3 min 42 s to create an agreement. 159 automated tests passing.
-
-Portfolio prototype, not an operating legal service.
