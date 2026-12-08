@@ -3,6 +3,7 @@
 **Evaluador:** Tester Exploratorio e Investigador de UX (Naive / First-Time User Auditor)  
 **Fecha de Auditoría:** 29 de Octubre de 2026  
 **Entorno de Pruebas:** Linux x86_64 · Node 22 · Vite Dev Server (Port 3001) · React 19 · Vitest  
+**Documento Destino:** `docs/audits/naive_user_exploratory_audit.md`
 
 ---
 

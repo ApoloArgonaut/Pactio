@@ -78,9 +78,28 @@ O con Docker, sin instalar Node:
 docker compose up -d
 ```
 
+## Design system en Figma
+
+El sistema de diseño vive en Figma, reconstruido desde el código que ya está en
+producción y no al revés. Sirve para editar visualmente lo que ya existe, sin que
+el archivo y el producto se separen.
+
+116 variables en cuatro colecciones: tres paletas completas (Midnight Slate, Warm
+Paper, High Contrast) con 29 tokens cada una, y una escala con 31 valores de
+tamaño, espaciado, radio y peso. Sobre eso, 12 componentes nativos —cuatro
+botones, cinco badges de estado del contrato, tres estados de campo— y cinco
+pantallas a 1440px: landing, wizard de partes, compilador dual, bóveda de
+contratos y signature hub con timbrado NOM-151.
+
+[Ver el archivo en Figma](https://www.figma.com/design/AZunfFEmfHulvJNnYApMLA/Pactio)
+
+La estructura, los límites encontrados y lo que falta están en
+`docs/FIGMA-DESIGN-SYSTEM.md`. Los tokens en `docs/figma_design_tokens.json`,
+formato Tokens Studio, importables a Figma o a código.
+
 ## Documentación
 
-El repositorio incluye trece documentos: caso de estudio ejecutivo, PRD con
+El repositorio incluye catorce documentos: caso de estudio ejecutivo, PRD con
 personas y máquina de estados, reporte de ciberseguridad con modelo STRIDE y OWASP
 ASVS, especificación de ingeniería, especificación UX/UI, wireframes, auditoría de
 factibilidad regulatoria y auditorías especializadas. Están en `docs/`, en Markdown
